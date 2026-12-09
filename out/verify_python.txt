@@ -1,0 +1,19 @@
+n = 858 biopsy+ = 55
+Hinselmann: sens 25/55=0.455 (0.320-0.594); spec 793/803=0.988 (0.977-0.994)
+Schiller: sens 48/55=0.873 (0.755-0.947); spec 777/803=0.968 (0.953-0.979)
+Citology: sens 18/55=0.327 (0.207-0.467); spec 777/803=0.968 (0.953-0.979)
+2x2 a,b,c,d = 17 1 31 6
+diff -0.545 (-0.663 to -0.385)
+exact McNemar p = 1.537e-08
+answered: 53/740 = 0.0716 (0.0541-0.0926)
+skipped: 2/118 = 0.0169 (0.0021-0.0599)
+OR 0.224 (0.026-0.870), Fisher p = 0.0239
+Wilcoxon (Mann-Whitney) p = 1.18e-04
+RQ3 n = 739 events = 52
+               OR  lo(Wald)  hi(Wald)       p
+Intercept  0.0375    0.0140    0.1002  0.0000
+std        2.5073    1.2265    5.1259  0.0118
+age        1.0231    0.9936    1.0535  0.1259
+partners   0.9713    0.8032    1.1746  0.7637
+linearity LRT age: chi2 0.51, df 2, p 0.777
+linearity LRT partners: chi2 2.10, df 2, p 0.350

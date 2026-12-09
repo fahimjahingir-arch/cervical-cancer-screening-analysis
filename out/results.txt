@@ -1,0 +1,82 @@
+BME 335 Group 5 results
+Data file: data/risk_factors_cervical_cancer.csv 
+
+== Cleaning ==
+Records: 858  Columns: 36 
+Missing values in key variables:
+                      Age Number of sexual partners   Hormonal Contraceptives 
+                        0                        26                       108 
+                     STDs                Hinselmann                  Schiller 
+                      105                         0                         0 
+                 Citology                    Biopsy 
+                        0                         0 
+Age range: 13 84   Partners range: 1 28 
+Rows with age < 13 or > 90: 0 
+Decision: no records removed. Missing answers stay NA (never recoded as 'no'); each analysis uses complete cases for its own variables.
+
+Biopsy positive: 55 of 858 (6.4%)
+
+== RQ1: Screening tests vs biopsy (paired) ==
+            sens sens_lo sens_hi sens_x n_pos  spec spec_lo spec_hi spec_x
+Hinselmann 0.455   0.320   0.594     25    55 0.988   0.977   0.994    793
+Schiller   0.873   0.755   0.947     48    55 0.968   0.953   0.979    777
+Cytology   0.327   0.207   0.467     18    55 0.968   0.953   0.979    777
+           n_neg       test
+Hinselmann   803 Hinselmann
+Schiller     803   Schiller
+Cytology     803   Cytology
+
+Biopsy-positive records (n = 55 ): cytology x Schiller
+        Schiller
+Cytology  +  -
+       + 17  1
+       - 31  6
+Cytology+ only (b): 1   Schiller+ only (c): 31 
+Sensitivity difference (cytology - Schiller): -0.545, 95% CI -0.663 to -0.385 (Newcombe paired)
+Exact McNemar test: 1 vs 31 discordant pairs, p = 1.54e-08
+(Chi-square McNemar with continuity correction: X2 = 26.28, p = 2.95e-07)
+
+== RQ2: Skipped history questions vs biopsy ==
+Skipped contraceptive item: 108  Skipped STD item: 105  Both: 95  Either: 118 
+           group pos   n    pct      lo     hi
+1  Answered both  53 740 0.0716 0.05411 0.0926
+2 Skipped either   2 118 0.0169 0.00206 0.0599
+Odds ratio (skipped vs answered both, reference = answered both): 0.22, 95% CI 0.03 to 0.87, Fisher exact p = 0.024
+Difference in % positive (skipped - answered): -5.5 percentage points
+Median age: answered 26  skipped 23 ; Wilcoxon rank-sum W = 53280, p = 1.2e-04
+
+== RQ3: Adjusted logistic regression ==
+Complete records: 739  Biopsy-positive: 52  Events per predictor: 17.3 
+STD history yes: 78  Biopsy+ among STD yes: 11  among STD no: 41 
+            Estimate Std. Error z value Pr(>|z|)
+(Intercept)  -3.2840     0.5015  -6.548 5.82e-11
+std           0.9192     0.3648   2.519 1.18e-02
+age           0.0229     0.0149   1.530 1.26e-01
+partners     -0.0292     0.0970  -0.301 7.64e-01
+
+Adjusted odds ratios (profile 95% CI):
+                     term    or    lo   hi      p
+  STD history (yes vs no) 2.507 1.175 4.98 0.0118
+         Age (per 1 year) 1.023 0.992 1.05 0.1259
+ Partners (per 1 partner) 0.971 0.783 1.13 0.7637
+Age per 10 years: OR 1.26 (0.92 to 1.66)
+
+Linearity (spline vs linear, LRT): age p = 0.682; partners p = 0.718
+Empirical log-odds by age quintile:
+     grp pos   n logit
+ [13,20]   9 183 -2.91
+ (20,24]  11 141 -2.43
+ (24,28]  10 129 -2.43
+ (28,34]   8 142 -2.76
+ (34,84]  14 144 -2.20
+Empirical log-odds by partner count (5 = 5 or more):
+    grp pos   n logit
+  [0,1]  12 183 -2.62
+  (1,2]  17 239 -2.54
+  (2,3]  13 188 -2.56
+  (3,4]   5  67 -2.43
+ (4,28]   5  62 -2.35
+VIF: 1 1.01 1.01 
+Max Cook's distance: 0.043 (record with 6 partners)
+Sensitivity check, partners <= 10 (n = 737): STD OR 2.52
+
