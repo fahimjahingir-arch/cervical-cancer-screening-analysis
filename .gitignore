@@ -1,0 +1,16 @@
+# Raw patient-level data is downloaded, not committed (see data/README.md)
+data/*.csv
+data/*.zip
+# Python / R local environments and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.Rproj.user/
+.Rhistory
+.RData
+.Renviron
+renv/library/
+# OS noise
+.DS_Store
+Thumbs.db

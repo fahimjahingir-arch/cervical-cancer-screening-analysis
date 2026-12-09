@@ -141,9 +141,27 @@ cat(sprintf("Sensitivity check, partners <= 10 (n = %d): STD OR %.2f\n\n",
 sink()
 
 # ---------------------------------------------------------------- 5. Figures
+# The poster used Carlito. It is not installed everywhere (notably on Windows and bare CI
+# images), so fall back to the device default rather than failing or silently substituting.
+PLOT_FONT <- {
+  installed <- tryCatch(as.character(systemfonts::system_fonts()$family),
+                        error = function(e) character(0))
+  if (length(installed) == 0) {
+    installed <- tryCatch(names(grDevices::postscriptFonts()), error = function(e) character(0))
+  }
+  pick <- ""
+  for (candidate in c("Carlito", "Calibri", "DejaVu Sans", "Arial", "Helvetica")) {
+    if (candidate %in% installed) { pick <- candidate; break }
+  }
+  if (!identical(pick, "Carlito")) {
+    message("Carlito not found; drawing figures with: ",
+            if (nzchar(pick)) pick else "the device default font")
+  }
+  pick
+}
 # Sized for a 36 x 24 in poster; text >= 24 pt when printed at this size
 NAVY <- "#203D5B"; ORANGE <- "#D9541B"; GREY <- "#5A6068"
-theme_poster <- theme_minimal(base_size = 24, base_family = "Carlito") +
+theme_poster <- theme_minimal(base_size = 24, base_family = PLOT_FONT) +
   theme(panel.grid.minor = element_blank(), panel.grid.major.x = element_blank(),
         axis.title = element_text(face = "bold"), axis.text = element_text(colour = "#1C2B39", size = 22),
         strip.text = element_text(face = "bold", size = 26, hjust = 0),
@@ -160,7 +178,7 @@ p1 <- ggplot(f1, aes(100 * est, test, colour = test)) +
   geom_errorbarh(aes(xmin = 100 * lo, xmax = 100 * hi), height = .25, linewidth = 1.2) +
   geom_point(size = 5) +
   geom_text(aes(x = ifelse(est > .7, 100, 100 * est), hjust = ifelse(est > .7, 1, .5), label = lab),
-            nudge_y = .38, size = 7.2, family = "Carlito", fontface = "bold") +
+            nudge_y = .38, size = 7.2, family = PLOT_FONT, fontface = "bold") +
   facet_wrap(~measure) + scale_x_continuous(limits = c(0, 100), breaks = seq(0, 100, 25)) +
   scale_colour_manual(values = c(Hinselmann = GREY, Schiller = NAVY, Cytology = ORANGE)) +
   labs(y = NULL, x = "Percent of records (95% exact CI)") + theme_poster +
@@ -173,7 +191,7 @@ p2 <- ggplot(g, aes(group, 100 * pct, fill = group)) +
   geom_col(width = .55) +
   geom_errorbar(aes(ymin = 100 * lo, ymax = 100 * hi), width = .15, linewidth = 1.2) +
   geom_text(aes(y = 100 * hi + 0.9, label = sprintf("%d/%d (%.1f%%)", pos, n, 100 * pct)),
-            size = 8, family = "Carlito", fontface = "bold") +
+            size = 8, family = PLOT_FONT, fontface = "bold") +
   scale_fill_manual(values = c(NAVY, ORANGE)) +
   scale_x_discrete(labels = c(sprintf("Answered both (n = %d)\n[reference]", g$n[1]), sprintf("Skipped either (n = %d)", g$n[2]))) +
   scale_y_continuous(limits = c(0, 11), breaks = seq(0, 10, 2), expand = c(0, 0)) +
@@ -187,7 +205,7 @@ p3 <- ggplot(or, aes(or, lab)) +
   geom_vline(xintercept = 1, linetype = "dashed", linewidth = 1) +
   geom_errorbarh(aes(xmin = lo, xmax = hi), height = .2, linewidth = 1.3, colour = NAVY) +
   geom_point(size = 5.5, colour = NAVY) +
-  annotate("text", x = 1.06, y = 3.6, label = "OR = 1: no association", hjust = 0, size = 6.5, family = "Carlito") +
+  annotate("text", x = 1.06, y = 3.6, label = "OR = 1: no association", hjust = 0, size = 6.5, family = PLOT_FONT) +
   scale_x_log10(breaks = c(.5, 1, 2, 4), limits = c(.45, 6)) +
   scale_y_discrete(expand = expansion(add = c(.5, .8))) +
   labs(x = "Adjusted odds ratio (log scale), n = 739", y = NULL) + theme_poster +
