@@ -1,0 +1,56 @@
+versions: pandas 3.1.2, numpy 2.5.5, scipy 1.18.1, statsmodels 0.15.0
+data: data/risk_factors_cervical_cancer.csv
+
+Counts
+  OK   n                  python=858          R=858         
+  OK   biopsy_pos         python=55           R=55          
+
+RQ1 sensitivity and specificity (exact Clopper-Pearson intervals)
+  OK   hinselmann_sens    python=0.455        R=0.455       
+  OK   hinselmann_spec    python=0.988        R=0.988       
+       Hinselmann: sens 25/55 (0.320-0.594); spec 793/803 (0.977-0.994)
+  OK   schiller_sens      python=0.873        R=0.873       
+  OK   schiller_spec      python=0.968        R=0.968       
+       Schiller: sens 48/55 (0.755-0.947); spec 777/803 (0.953-0.979)
+  OK   cytology_sens      python=0.327        R=0.327       
+  OK   cytology_spec      python=0.968        R=0.968       
+       Citology: sens 18/55 (0.207-0.467); spec 777/803 (0.953-0.979)
+
+RQ1 paired comparison, cytology vs Schiller among biopsy-positive records
+  OK   a                  python=17           R=17          
+  OK   b                  python=1            R=1           
+  OK   c                  python=31           R=31          
+  OK   d                  python=6            R=6           
+  OK   sens_diff          python=-0.545       R=-0.545      
+  OK   sens_diff_lo       python=-0.663       R=-0.663      
+  OK   sens_diff_hi       python=-0.385       R=-0.385      
+  OK   mcnemar_p          python=1.53668e-08  R=1.54e-08    
+
+RQ2 skipped history questions
+  OK   answered_pos       python=53           R=53          
+  OK   answered_n         python=740          R=740         
+  OK   skipped_pos        python=2            R=2           
+  OK   skipped_n          python=118          R=118         
+  OK   fisher_or          python=0.22         R=0.22        
+  OK   fisher_p           python=0.024        R=0.024       
+       conditional OR 0.224 (0.026-0.870)
+
+RQ3 adjusted logistic regression
+  OK   rq3_n              python=739          R=739         
+  OK   rq3_events         python=52           R=52          
+  OK   std_or             python=2.507        R=2.507       
+  OK   std_p              python=0.0118       R=0.0118      
+  OK   age_or             python=1.023        R=1.023       
+  OK   age_p              python=0.1259       R=0.1259      
+  OK   partners_or        python=0.971        R=0.971       
+  OK   partners_p         python=0.7637       R=0.7637      
+
+Reported for context, NOT compared (the two implementations differ by design):
+  Wald 95% CI for the STD odds ratio: 1.226-5.126
+    R reports a profile-likelihood interval of 1.175-4.98 for the same coefficient.
+  linearity LRT age: chi2 0.51, df 2, p 0.777 -> no evidence of non-linearity
+  linearity LRT partners: chi2 2.10, df 2, p 0.350 -> no evidence of non-linearity
+    R uses splines::ns(); this script uses patsy cr(), so the statistics differ.
+    R reported age p = 0.682 and partners p = 0.718: the same conclusion.
+
+All 30 compared values match R/analysis.R within tolerance.
