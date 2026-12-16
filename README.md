@@ -1,5 +1,7 @@
 # Cervical cancer screening: test accuracy, skipped history questions, and STD history
 
+[![tests](https://github.com/fahimjahingir-arch/cervical-cancer-screening-analysis/actions/workflows/tests.yml/badge.svg)](https://github.com/fahimjahingir-arch/cervical-cancer-screening-analysis/actions/workflows/tests.yml)
+
 A reproducible biostatistics analysis of 858 patient records from a cervical cancer screening
 clinic, asking which screening test actually detects disease, whether patients who decline to
 answer history questions differ in risk, and whether reported STD history is associated with a
